@@ -1,6 +1,6 @@
 import { ZodError } from 'zod';
 import { v4 as uuidv4 } from 'uuid';
-import { BadRequestError, BaseError } from 'rest-pkg';
+import { BadRequestError, BaseError } from '@spalx/rest-pkg';
 
 export class ErroMessageData {
   public code: number = 0;

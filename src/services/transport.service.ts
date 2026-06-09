@@ -1,5 +1,5 @@
-import { IAppPkg, AppRunPriority } from 'app-life-cycle-pkg';
-import { BadRequestError, throwErrorForStatus } from 'rest-pkg';
+import { IAppPkg, AppRunPriority } from '@spalx/app-life-cycle-pkg';
+import { BadRequestError, throwErrorForStatus } from '@spalx/rest-pkg';
 
 import { TransportAdapterName } from '../types/transport';
 import TransportAdapter from '../transport-adapter';

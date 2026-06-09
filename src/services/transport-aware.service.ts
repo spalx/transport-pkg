@@ -1,4 +1,4 @@
-import { BadRequestError } from 'rest-pkg';
+import { BadRequestError } from '@spalx/rest-pkg';
 
 import { TransportAdapterName } from '../types/transport';
 

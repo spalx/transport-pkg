@@ -1,4 +1,4 @@
-import { BaseError, InternalServerError } from 'rest-pkg';
+import { BaseError, InternalServerError } from '@spalx/rest-pkg';
 
 import { CircuitBreakerOptions } from './types/circuit-breaker';
 

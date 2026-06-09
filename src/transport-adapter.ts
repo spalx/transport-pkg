@@ -1,4 +1,4 @@
-import { InternalServerError } from 'rest-pkg';
+import { InternalServerError } from '@spalx/rest-pkg';
 
 import { CorrelatedMessage } from './correlated-message';
 

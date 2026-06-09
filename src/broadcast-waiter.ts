@@ -1,4 +1,4 @@
-import { RequestTimeoutError } from 'rest-pkg';
+import { RequestTimeoutError } from '@spalx/rest-pkg';
 
 import { CorrelatedMessage, ErroMessageData } from './correlated-message';
 
