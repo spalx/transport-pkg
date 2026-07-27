@@ -12,8 +12,8 @@ importers:
         specifier: ^1.0.8
         version: 1.0.8
       '@spalx/rest-pkg':
-        specifier: ^1.0.6
-        version: 1.0.7
+        specifier: ^1.0.8
+        version: 1.0.8
       uuid:
         specifier: ^14.0.0
         version: 14.0.0
@@ -46,8 +46,8 @@ packages:
   '@spalx/common-loggers-pkg@1.0.5':
     resolution: {integrity: sha512-FEHMa5acebl20gH+76YgBPdBT49ZuyKHecjQONYkiHWdsXxFaQCmSJTVNKSLZWD+ZOkSAz9AWizvfO1etdWaQQ==}
 
-  '@spalx/rest-pkg@1.0.7':
-    resolution: {integrity: sha512-4o9IGF80bhGECnIUc3VbATL55gktezSHLbZKmofn2X1UPvIlQQw+bs0/aw3f1+lz0Z9gnL1y6PPpluDN4HZZIg==}
+  '@spalx/rest-pkg@1.0.8':
+    resolution: {integrity: sha512-Y14dMhhiXBTpWz7T/3EJDn1de9Rm0QpxWml9tdPhGV3RSakNS5ICr1fxq0Na+q8SpHOBpYYWN1h0Osod4L+dnQ==}
 
   '@types/node@25.9.2':
     resolution: {integrity: sha512-G05zqtJhcDLb8uslf5EjCxXg9G1KQxiV8OS0R26IC//Eoyitzqe8z37I7cqvnZlrlSfgocQRfSn/AHBZJJFyGw==}
@@ -268,7 +268,7 @@ snapshots:
       winston: 3.19.0
       winston-daily-rotate-file: 5.0.0(winston@3.19.0)
 
-  '@spalx/rest-pkg@1.0.7':
+  '@spalx/rest-pkg@1.0.8':
     dependencies:
       qs: 6.15.2
       zod: 4.4.3
