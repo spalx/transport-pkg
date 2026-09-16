@@ -1,6 +1,6 @@
 import { RequestTimeoutError } from '@spalx/rest-pkg';
 
-import { CorrelatedMessage, ErroMessageData } from './correlated-message';
+import { CorrelatedMessage } from './correlated-message';
 
 type PendingCallback = {
   callback: (req: CorrelatedMessage) => Promise<void>;

@@ -3,7 +3,7 @@ import { BadRequestError, throwErrorForStatus } from '@spalx/rest-pkg';
 
 import { TransportAdapterName } from '../types/transport';
 import TransportAdapter from '../transport-adapter';
-import { CorrelatedMessage, ErroMessageData } from '../correlated-message';
+import { CorrelatedMessage } from '../correlated-message';
 
 class TransportService implements IAppPkg {
   private transports: Record<TransportAdapterName, TransportAdapter & IAppPkg> = {} as Record<TransportAdapterName, TransportAdapter & IAppPkg>;
@@ -52,8 +52,7 @@ class TransportService implements IAppPkg {
     const response: CorrelatedMessage = await transport.send(req, options);
 
     if (response.isError()) {
-      const error: ErroMessageData = response.data;
-      throwErrorForStatus(error.code, error.message);
+      throwErrorForStatus(response.code, response.message);
     }
 
     return response;
