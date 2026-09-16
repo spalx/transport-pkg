@@ -5,7 +5,7 @@
 ```ts
 import {
   CorrelatedMessage,
-  ErroMessageData,
+  ErrorCorrelatedMessage,
   transportService,
   TransportAdapter
   TransportAdapterName,
