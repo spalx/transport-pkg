@@ -10,6 +10,7 @@ class TransportService implements IAppPkg {
   private broadcastableActions: string[] = [];
   private subscribedBroadcastableActions: Record<string, (req: CorrelatedMessage) => Promise<void>> = {};
   private actionHandlers: Record<string, (req: CorrelatedMessage) => Promise<object>> = {};
+  private actionCallers: Record<string, string[]> = {};
 
   getName(): string {
     return 'transport';
@@ -39,8 +40,18 @@ class TransportService implements IAppPkg {
     return this.subscribedBroadcastableActions;
   }
 
-  setActionHandler(action: string, handler: (req: CorrelatedMessage) => Promise<object>): void {
+  // callers names the services allowed to send this action; a transport that checks callers refuses the rest.
+  setActionHandler(action: string, handler: (req: CorrelatedMessage) => Promise<object>, callers?: string[]): void {
     this.actionHandlers[action] = handler;
+    if (callers) {
+      this.actionCallers[action] = [...callers];
+    } else {
+      delete this.actionCallers[action];
+    }
+  }
+
+  getActionCallers(action: string): string[] | undefined {
+    return Object.hasOwn(this.actionCallers, action) ? this.actionCallers[action] : undefined;
   }
 
   getActionHandlers(): Record<string, (req: CorrelatedMessage) => Promise<object>> {
