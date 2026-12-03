@@ -1,11 +1,11 @@
 {
   "name": "@spalx/transport-pkg",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
     "prepare": "npm run build",
-    "test": "tsc && node --test 'test/*.test.ts'"
+    "test": "tsc && tsc -p test && node --test 'test/*.test.ts'"
   },
   "dependencies": {
     "@spalx/app-life-cycle-pkg": "^1.1.0",

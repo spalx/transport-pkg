@@ -1,7 +1,7 @@
 import { IAppPkg, AppRunPriority } from '@spalx/app-life-cycle-pkg';
 import { BadRequestError, throwErrorForStatus } from '@spalx/rest-pkg';
 
-import { TransportAdapterName } from '../types/transport';
+import { ActionHandler, TransportAdapterName } from '../types/transport';
 import TransportAdapter from '../transport-adapter';
 import { CorrelatedMessage } from '../correlated-message';
 
@@ -9,7 +9,7 @@ class TransportService implements IAppPkg {
   private transports: Record<TransportAdapterName, TransportAdapter & IAppPkg> = {} as Record<TransportAdapterName, TransportAdapter & IAppPkg>;
   private broadcastableActions: string[] = [];
   private subscribedBroadcastableActions: Record<string, (req: CorrelatedMessage) => Promise<void>> = {};
-  private actionHandlers: Record<string, (req: CorrelatedMessage) => Promise<object>> = {};
+  private actionHandlers: Record<string, ActionHandler> = {};
   private actionCallers: Record<string, string[]> = {};
 
   getName(): string {
@@ -41,7 +41,7 @@ class TransportService implements IAppPkg {
   }
 
   // callers names the services allowed to send this action; a transport that checks callers refuses the rest.
-  setActionHandler(action: string, handler: (req: CorrelatedMessage) => Promise<object>, callers?: string[]): void {
+  setActionHandler(action: string, handler: ActionHandler, callers?: string[]): void {
     this.actionHandlers[action] = handler;
     if (callers) {
       this.actionCallers[action] = [...callers];
@@ -54,7 +54,7 @@ class TransportService implements IAppPkg {
     return Object.hasOwn(this.actionCallers, action) ? this.actionCallers[action] : undefined;
   }
 
-  getActionHandlers(): Record<string, (req: CorrelatedMessage) => Promise<object>> {
+  getActionHandlers(): Record<string, ActionHandler> {
     return this.actionHandlers;
   }
 
